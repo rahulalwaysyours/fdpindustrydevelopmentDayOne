@@ -76,6 +76,15 @@ class HeadAdministrator(Administrator):
         super().display_admin()
         print(f"Level: {self._level}")
 
+class SuperAdmin(HeadAdministrator):
+    def __init__(self, admin_name, level, permissions):
+        super().__init__(admin_name, level) # Call the parent constructor
+        self.__permissions = permissions # Private attribute
+
+    def display_admin(self):
+        super().display_admin()
+        print(f"Permissions: {', '.join(self.__permissions)}")
+
 head_admin = HeadAdministrator("Aditi Kesarwani", "Senior")
 head_admin.display_admin()
 # Output:   # Administrator Name: Aditi Kesarwani
@@ -84,3 +93,6 @@ head_admin.display_admin()
 common_admin = Administrator("Vikram Singh")
 common_admin.display_admin()
 # Output:   # Administrator Name: Vikram Singh
+
+super_admin = SuperAdmin("Rohit Kesarwani", "Lead", ["read", "write", "execute"])
+super_admin.display_admin()
