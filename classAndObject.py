@@ -13,6 +13,9 @@ class PrivateEmployee(Employee): # Inheriting from Employee class
 
     def get_salary(self):
         return self.__salary
+    
+    def get_public_salary(self):
+        return self.salary
 
     def set_salary(self, salary):
         if salary >= 0:
@@ -30,9 +33,12 @@ class PrivateEmployee(Employee): # Inheriting from Employee class
         if amount < 0:
             print("Increment amount cannot be negative.")
             return
-        self.__salary += amount
-        self.salary = self.__salary
+        
+        super().increment_salary(amount)  # Call parent method to update public salary
+        self.__salary += amount  # Update private salary
 
+    def print_public_salary(self):
+        print(f"Public Salary: {self.salary}")
 
 employee = PrivateEmployee("Rahul Kesarwani")
 employee.set_salary(50000)
@@ -52,4 +58,29 @@ employee2.increment_salary(5000)
 print(employee2.get_salary())  # Output: 65000
 
 employee2.increment_salary(5000)
-print(employee2.get_salary())  # Output: 70000
+print(employee2.get_salary())  # Output: 70000 
+
+class Administrator:
+    def __init__(self, admin_name):
+        self.admin_name = admin_name
+
+    def display_admin(self):
+        print(f"Administrator Name: {self.admin_name}")
+
+class HeadAdministrator(Administrator):
+    def __init__(self, admin_name, level):
+        super().__init__(admin_name) # Call the parent constructor
+        self._level = level # Protected attribute
+
+    def display_admin(self):
+        super().display_admin()
+        print(f"Level: {self._level}")
+
+head_admin = HeadAdministrator("Aditi Kesarwani", "Senior")
+head_admin.display_admin()
+# Output:   # Administrator Name: Aditi Kesarwani
+#           # Level: Senior
+
+common_admin = Administrator("Vikram Singh")
+common_admin.display_admin()
+# Output:   # Administrator Name: Vikram Singh
